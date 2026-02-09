@@ -1,0 +1,39 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html xmlns:th="http://www.thymeleaf.org"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Delete User&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Roboto&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body { font-family:'Roboto',sans-serif; display:flex; justify-content:center; align-items:center; min-height:100vh; background:#f5f5f5;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container { text-align:center; background:white; padding:30px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button { padding:10px 20px; background:#dc3545; color:white; border:none; border-radius:5px; cursor:pointer;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>button:hover { background:#c82333;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>a { display:inline-block; margin-left:15px; text-decoration:none; color:#007BFF;}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Delete User&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Are you sure you want to delete &lt;b th:text="${user.username}"&gt;&lt;/b&gt;?&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;form th:action="@{/users/delete/{id}(id=${user.id})}" method="post"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button type="submit"&gt;Delete&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;a th:href="@{/users/{id}(id=${user.id})}"&gt;Cancel&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/form&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
