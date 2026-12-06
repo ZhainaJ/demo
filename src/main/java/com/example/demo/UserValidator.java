@@ -27,7 +27,7 @@ public final class UserValidator {
         if (user.getEmail() == null || !EMAIL.matcher(user.getEmail()).matches()) {
             errors.add("email is not valid");
         }
-        if (user.getAge() < 0 || user.getAge() > 150) {
+        if (user.getAge() == null || user.getAge() < 0 || user.getAge() > 150) {
             errors.add("age must be between 0 and 150");
         }
         return errors;
