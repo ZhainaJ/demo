@@ -19,6 +19,7 @@ broken: creating users and the web pages. The database password was published in
 | 8 | No database schema in the repo, so the project could not be set up from scratch | Low |
 | 9 | Dead code copied from another project (`Post`, `PostDB_create`, `SocialItem_PC`). `ResultSet` not closed in `findById`. `artifactId` was `jar` | Low |
 | 10 | Only test: an empty `contextLoads()`. No README | Low |
+| 11 | `User.id`/`age` were primitive `int`. Under Spring Boot 4 (Jackson 3, which binds through the constructor), any JSON without an `id`, i.e. every create request, failed with HTTP 400 "Cannot map null into type int". Found by the new tests in CI | High |
 
 ## Fixes
 * Credentials come from `DB_URL`, `DB_USER`, `DB_PASSWORD` through `application.properties`.
@@ -31,6 +32,7 @@ broken: creating users and the web pages. The database password was published in
   shown on the form.
 * `UserRepository` returns `Optional`/`boolean`, closes every `ResultSet`, and gets the
   generated id with `RETURNING id`.
+* `User.id`/`age` changed to `Integer`, so create requests without an id deserialise; null age is a validation error.
 * The driver version is now managed by Spring Boot. Thymeleaf dependency added.
 * `db/schema.sql` with `NOT NULL`, `UNIQUE` and `CHECK` constraints. Dead code removed. README added.
 
@@ -42,8 +44,8 @@ broken: creating users and the web pages. The database password was published in
   * PostgreSQL integration: 2 (CRUD round-trip; an SQL-injection string is stored as plain text);
   * plus the existing `contextLoads`.
 * GitHub Actions builds with Maven and runs all tests against PostgreSQL 16.
-* Note: the audit environment could not reach Maven Central, so the build was verified in
-  GitHub Actions (see the PR checks).
+* **CI result: build passes, 13/13 tests green on PostgreSQL 16.** The first CI run caught problem #11.
+  (The audit environment could not reach Maven Central, so the build was verified in GitHub Actions.)
 
 ## Remaining limitations
 * ⚠️ The old password stays in the **git history**. Change it on the database server, and anywhere else it was reused.
